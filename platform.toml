@@ -1,0 +1,18 @@
+[project]
+name = "web-php-slim"
+type = "web"
+stack = "php"
+template = "slim"
+ci = "github"
+language = "php"
+
+[source_host]
+kind = "github"
+repo = "actionplatform-playground/web-php-slim"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
+
+[gitflow.protection]
+enforce = true
