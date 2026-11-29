@@ -18,6 +18,6 @@ changelog = "conventional"
 enforce = true
 
 [deploy]
-target = "docker"
+target = "aws/lambda"
 
 [services]
