@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.5 — 2026-11-29
+
+### Bug Fixes
+- **deploy:** publish the docker image from deploy.yml (#9)
+
+### Chores
+- **platform:** commit the platform's pending changes (#7) (#8)
+
 ## v0.1.4 — 2026-11-29
 
 ### Chores
