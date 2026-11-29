@@ -1,21 +1,15 @@
-FROM composer:2 AS vendor
-WORKDIR /app
-COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
+# Two stages, the same shape for every language: the build image assembles the app with ap-build,
+# the runtime image runs it. The app serves HTTP on $PORT.
+# The language version: every build/runtime image exists per version (see actionplatform/images-base versions.json).
+ARG PHP_VERSION=8.5
+FROM ghcr.io/actionplatform/build-php:${PHP_VERSION} AS build
+WORKDIR /w
+COPY . .
+RUN AP_ARCH=$(case "$(uname -m)" in aarch64|arm64) echo arm64 ;; *) echo x86_64 ;; esac) AP_ARTIFACTS=/out ap-build package
 
-FROM php:8.3-cli-alpine
+FROM ghcr.io/actionplatform/runtime-php:${PHP_VERSION}
 WORKDIR /app
-COPY --from=vendor /usr/bin/composer /usr/bin/composer
-COPY --from=vendor /app/vendor ./vendor
-COPY composer.json composer.lock ./
-COPY public ./public
-COPY src ./src
-RUN composer dump-autoload --optimize --no-dev --no-interaction \
-    && rm /usr/bin/composer \
-    && adduser -D -u 10001 app \
-    && mkdir -p var \
-    && chown app:app var
-USER app
+COPY --from=build /out /app
 ENV PORT=8000
 EXPOSE 8000
-CMD ["sh", "-c", "exec php -S 0.0.0.0:${PORT} -t public"]
+ENTRYPOINT ["/app/bootstrap"]
