@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.6 — 2026-11-30
+
+### Reverts
+- restore the aws/lambda deploy target from #8 (#12)
+
 ## v0.1.5 — 2026-11-29
 
 ### Bug Fixes
