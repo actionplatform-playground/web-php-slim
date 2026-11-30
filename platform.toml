@@ -18,13 +18,6 @@ changelog = "conventional"
 enforce = true
 
 [deploy]
-
-[[deploy.targets]]
-name = "docker"
-kind = "docker"
-run_by = "github_actions"
-image = "ghcr.io/actionplatform-playground/web-php-slim"
-workflow = "deploy.yml"
-overlay = true
+target = "aws/lambda"
 
 [services]
